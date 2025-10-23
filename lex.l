@@ -1,9 +1,13 @@
+%{
+#include "y.tab.c"
+%}
+
 %%
 
 [' '\n] ;
 
-"(" puts("LPAREN");
-")" puts("RPAREN");
+"(" return LPAREN;
+")" return RPAREN;
 
-[A-Za-z0-9]+ puts("ATOM");
+[A-Za-z0-9]+ return ATOM;
 
